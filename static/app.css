@@ -1,0 +1,74 @@
+:root {
+  color-scheme: light;
+  --ink: #182e3b;
+  --muted: #526770;
+  --surface: #ffffff;
+  --page: #eef3f6;
+  --line: #d4e0e6;
+  --blue: #135c81;
+  --blue-dark: #0c4664;
+  --focus: #008da4;
+  font: 16px/1.5 "Segoe UI", system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--page); }
+a { color: var(--blue); text-underline-offset: .18em; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--focus); outline-offset: 2px;
+}
+.wrap { max-width: 1180px; margin: 0 auto; padding-inline: clamp(16px, 4vw, 38px); }
+.top { background: #102e40; color: white; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 65px; flex-wrap: wrap; }
+.nav a { color: #e8f4fb; text-decoration: none; display: inline-block; padding-block: 18px; }
+.brand { font-weight: 650; }
+.nav-links { display: flex; gap: clamp(12px, 3vw, 26px); }
+.nav-links a[aria-current] { color: white; text-decoration: underline; text-underline-offset: .45em; }
+main { padding-block: clamp(24px, 4vw, 42px) 48px; }
+.intro { margin-bottom: 22px; }
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(1.85rem, 4vw, 2.65rem); letter-spacing: -.035em; line-height: 1.16; }
+h2 { font-size: 1.18rem; line-height: 1.24; margin-bottom: 14px; }
+p { margin-top: 8px; }
+.intro p, .hint { color: var(--muted); }
+.hint { font-size: .88rem; }
+.panel { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: clamp(14px, 3vw, 22px); margin-bottom: 16px; min-width: 0; }
+.two-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.row-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+label, legend { display: block; font-size: .9rem; font-weight: 600; margin-bottom: 4px; }
+select, textarea, input[type=text], input[type=file] { width: 100%; background: white; color: var(--ink); border: 1px solid #a9becb; border-radius: 7px; padding: 8px 9px; font: inherit; }
+textarea { resize: vertical; }
+fieldset { border: 0; padding: 0; margin: 15px 0 0; }
+.feature-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 3px 14px; }
+.feature-list label { font-weight: 400; }
+.feature-list input { accent-color: var(--blue); }
+button, .button { display: inline-block; border: 1px solid var(--blue); border-radius: 7px; background: var(--blue); color: white; font: inherit; font-weight: 600; padding: 8px 13px; cursor: pointer; text-decoration: none; }
+form > button { margin-top: 16px; }
+button:hover, .button:hover { background: var(--blue-dark); color: white; }
+button:disabled { cursor: wait; opacity: .65; }
+.secondary { background: white; color: var(--blue); }
+#training-status { margin-left: 8px; }
+.table-scroll { overflow: auto; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: 7px 10px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; font-size: .9rem; }
+th { background: #f0f6f9; color: #314a57; }
+tbody tr:last-child td { border-bottom: 0; }
+.featured { border-left: 4px solid var(--blue); }
+.winner { font-size: 1.25rem; font-weight: 600; }
+.winner span { padding-inline: 2px; }
+.scores { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0; }
+.scores dt { font-size: .86rem; color: var(--muted); }
+.scores dd { margin: 0; font-size: 1.65rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+.heading-actions, .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
+.heading-actions { justify-content: space-between; }
+.heading-actions h2 { margin: 0; }
+.actions { margin: 14px 0 0; }
+.chart { display: block; max-width: 100%; height: auto; margin-inline: auto; }
+.message { padding: 10px 14px; margin-bottom: 12px; background: #fff3d7; border-radius: 7px; }
+.error { background: #fce8e6; color: #852721; }
+.digest { overflow-wrap: anywhere; }
+@media (max-width: 670px) {
+  .two-columns { grid-template-columns: 1fr; gap: 0; }
+  .scores { grid-template-columns: 1fr; }
+  .nav { column-gap: 18px; row-gap: 0; }
+  .nav a { padding-block: 8px; }
+}

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Подбор структуры нейросети{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+  <script defer src="{{ url_for('static', filename='app.js') }}"></script>
+</head>
+<body>
+  <header class="top">
+    <nav class="wrap nav" aria-label="Главная навигация">
+      <a class="brand" href="{{ url_for('home') }}">Подбор структуры нейросети</a>
+      <div class="nav-links">
+        <a href="{{ url_for('home') }}"{% if request.endpoint in ('home', 'add_data', 'configure', 'run') %} aria-current="page"{% endif %}>Наборы данных</a>
+        <a href="{{ url_for('history') }}"{% if request.endpoint in ('history', 'experiment') %} aria-current="page"{% endif %}>Журнал</a>
+      </div>
+    </nav>
+  </header>
+  <main class="wrap">
+    {% if error %}<p class="message error" role="alert">{{ error }}</p>{% endif %}
+    {% block main %}{% endblock %}
+  </main>
+</body>
+</html>

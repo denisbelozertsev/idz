@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Журнал · Подбор структуры нейросети{% endblock %}
+{% block main %}
+<div class="intro"><h1>Журнал экспериментов</h1><p>Сохранённые результаты и лучшие конфигурации.</p></div>
+<section class="panel">
+{% if experiments %}
+  <div class="table-scroll"><table>
+    <thead><tr><th>Опыт</th><th>Набор</th><th>Дата</th><th>Слои</th><th>Learning rate</th><th>F1-макро на CV</th><th></th></tr></thead>
+    <tbody>{% for e in experiments %}<tr><td>№ {{ e.id }}</td><td>{{ e.name }}</td><td>{{ e.created_at | moscow_time }}</td><td>{{ e.layers | layers }}</td><td>{{ '%g' | format(e.rate) }}</td><td>{{ '%.3f' | format(e.f1) }}</td><td><a href="{{ url_for('experiment', experiment_id=e.id) }}">Открыть</a></td></tr>{% endfor %}</tbody>
+  </table></div>
+{% else %}<p>Журнал пока пуст. <a href="{{ url_for('home') }}">Выбрать набор данных</a></p>{% endif %}
+</section>
+{% endblock %}

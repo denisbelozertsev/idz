@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Эксперимент № {{ entry.id }} · Подбор структуры нейросети{% endblock %}
+{% block main %}
+<div class="intro"><h1>Эксперимент № {{ entry.id }}</h1>
+  <p>{{ entry.name }} · {{ entry.row_count }} строк · {{ entry.created_at | moscow_time }}</p></div>
+<section class="panel featured">
+  <h2>Рекомендованная конфигурация</h2>
+  <p class="winner">Слои {{ winner.layers | layers }} <span>·</span> learning rate {{ '%g' | format(winner.rate) }}</p>
+  <dl class="scores">
+    <div><dt>F1-макро на кросс-валидации</dt><dd>{{ '%.3f' | format(winner.f1) }}</dd></div>
+    <div><dt>F1-макро на тесте</dt><dd>{{ '%.3f' | format(entry.test_f1) }}</dd></div>
+    <div><dt>Accuracy на тесте</dt><dd>{{ '%.3f' | format(entry.test_accuracy) }}</dd></div>
+  </dl>
+  <p class="hint">При равном F1-макро учитываются accuracy и меньшее число параметров.</p>
+  {% if winner.warnings or entry.test_warning %}<p class="message">Предупреждения о достижении предела итераций. Кросс-валидация — {{ winner.warnings }} из {{ entry.folds }}, итоговое обучение — {{ "да" if entry.test_warning else "нет" }}.</p>{% endif %}
+</section>
+<section class="panel">
+  <div class="heading-actions"><h2>Сравнение конфигураций</h2>
+    <a class="button secondary" href="{{ url_for('export', experiment_id=entry.id) }}">Скачать CSV</a></div>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Место</th><th>Слои</th><th>Learning rate</th><th>Параметры</th><th>Accuracy</th><th>F1-макро</th><th>σ F1</th><th>Время, с</th><th>Предупреждения</th></tr></thead>
+    <tbody>{% for r in rows %}<tr><td>{{ r.rank }}</td><td>{{ r.layers | layers }}</td><td>{{ '%g' | format(r.rate) }}</td><td>{{ r.parameters }}</td><td>{{ '%.4f' | format(r.accuracy) }}</td><td>{{ '%.4f' | format(r.f1) }}</td><td>{{ '%.4f' | format(r.f1_std) }}</td><td>{{ '%.4f' | format(r.seconds) }}</td><td>{{ r.warnings }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+  <p class="hint">Качество и время усреднены по {{ entry.folds }} разбиениям.</p>
+</section>
+<section class="panel">
+  <div class="heading-actions"><h2>Графики качества и времени</h2>
+    <a class="button secondary" href="{{ url_for('graph', experiment_id=entry.id, download=1) }}">Скачать PNG</a></div>
+  <img class="chart" src="{{ url_for('graph', experiment_id=entry.id) }}" alt="Две диаграммы сравнения F1-макро, accuracy и среднего времени обучения">
+</section>
+<section class="panel">
+  <details><summary>Параметры опыта</summary>
+    <p>Цель — {{ entry.target }}. Тестовая часть — {{ entry.test_rows }} из {{ entry.row_count }} строк. Seed — {{ entry.seed }}.</p>
+    <p>Признаки: {{ features | join(', ') }}.</p>
+    <p class="digest">SHA-256 набора: {{ entry.sha256 }}</p>
+  </details>
+  <div class="actions"><a href="{{ url_for('configure', dataset_id=entry.dataset_id) }}">Настроить новый опыт на этом наборе</a><a href="{{ url_for('history') }}">В журнал</a></div>
+</section>
+{% endblock %}

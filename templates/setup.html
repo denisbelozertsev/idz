@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Настройка эксперимента · Подбор структуры нейросети{% endblock %}
+{% block main %}
+<div class="intro">
+  <h1>Настройка эксперимента</h1>
+  <p>{{ dataset.name }} · {{ dataset.row_count }} строк · {{ dataset.column_count }} столбцов</p>
+</div>
+<section class="panel">
+  <h2>Предпросмотр данных</h2>
+  <div class="table-scroll"><table>
+    <thead><tr>{% for name in columns %}<th>{{ name }}</th>{% endfor %}</tr></thead>
+    <tbody>{% for row in preview %}<tr>{% for value in row %}<td>{{ value }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+  </table></div>
+</section>
+<form action="{{ url_for('run', dataset_id=dataset.id) }}" method="post" id="training-form">
+  <div class="two-columns">
+    <section class="panel">
+      <h2>Цель и признаки</h2>
+      <label for="target">Целевой столбец</label>
+      <select name="target" id="target">{% for name in columns %}<option{% if name == target %} selected{% endif %}>{{ name }}</option>{% endfor %}</select>
+      <fieldset>
+        <legend>Числовые признаки</legend>
+        <div class="feature-list">
+          {% for name in columns %}<label><input type="checkbox" name="features" value="{{ name }}"{% if name in selected %} checked{% endif %}> {{ name }}</label>{% endfor %}
+        </div>
+      </fieldset>
+    </section>
+    <section class="panel">
+      <h2>Конфигурации сети</h2>
+      <label for="layers">Число нейронов по слоям</label>
+      <textarea id="layers" name="layers" rows="4" required>{{ layers }}</textarea>
+      <p class="hint">Одна архитектура на строку. Например, 16,8 — два скрытых слоя.</p>
+      <label for="rates">Начальный learning rate</label>
+      <input type="text" inputmode="text" id="rates" name="rates" value="{{ rates }}" required>
+      <p class="hint">Значения через пробел. Система проверит каждую архитектуру с каждым значением, до 30 комбинаций.</p>
+      <p class="hint">ReLU · Adam · seed {{ seed }} · до {{ max_iter }} итераций</p>
+    </section>
+  </div>
+  <button type="submit" id="train">Обучить и сравнить</button>
+  <span class="hint" id="training-status" role="status"></span>
+</form>
+{% endblock %}
